@@ -1,10 +1,8 @@
 namespace Trybank.Lib;
-
 public class TrybankLib
 {
     public bool Logged;
     public int loggedUser;
-
     //0 -> Número da conta
     //1 -> Agência
     //2 -> Senha
@@ -12,7 +10,6 @@ public class TrybankLib
     public int[,] Bank;
     public int registeredAccounts;
     private int maxAccounts = 50;
-
     public TrybankLib()
     {
         loggedUser = -99;
@@ -23,7 +20,7 @@ public class TrybankLib
 
     // 1. Construa a funcionalidade de cadastrar novas contas
     public void RegisterAccount(int number, int agency, int pass)
-    {
+    {   
         throw new NotImplementedException();
     }
 
@@ -42,13 +39,15 @@ public class TrybankLib
     // 4. Construa a funcionalidade de checar o saldo
     public int CheckBalance()
     {
-        throw new NotImplementedException();   
+        if (!Logged) throw new AccessViolationException("Usuário não está logado");   
+        return Bank[loggedUser, 3];
     }
 
     // 5. Construa a funcionalidade de depositar dinheiro
     public void Deposit(int value)
     {
-        throw new NotImplementedException();
+        if (!Logged) throw new AccessViolationException("Usuário não está logado");
+        Bank[loggedUser, 3] = Bank[loggedUser, 3] + value;
     }
 
     // 6. Construa a funcionalidade de sacar dinheiro
@@ -63,5 +62,5 @@ public class TrybankLib
         throw new NotImplementedException();
     }
 
-   
+
 }
