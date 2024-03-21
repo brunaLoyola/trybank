@@ -21,8 +21,29 @@ public class TrybankLib
     // 1. Construa a funcionalidade de cadastrar novas contas
     public void RegisterAccount(int number, int agency, int pass)
     {   
-        throw new NotImplementedException();
+        if (registeredAccounts >= maxAccounts)
+        throw new InvalidOperationException("Limite de contas atingido");
+
+    if (FindAccount(number, agency) != -1)
+        throw new ArgumentException("A conta já está sendo usada!");
+
+    Bank[registeredAccounts, 0] = number;
+    Bank[registeredAccounts, 1] = agency;
+    Bank[registeredAccounts, 2] = pass;
+    Bank[registeredAccounts, 3] = 0;
+    registeredAccounts++;
+}
+
+// Método auxiliar para encontrar uma conta
+private int FindAccount(int number, int agency)
+{
+    for (int index = 0; index < registeredAccounts; index++)
+    {
+        if (Bank[index, 0] == number && Bank[index, 1] == agency)
+            return index;
     }
+    return -1;
+}
 
     // 2. Construa a funcionalidade de fazer Login
     public void Login(int number, int agency, int pass)
