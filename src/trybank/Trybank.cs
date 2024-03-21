@@ -48,7 +48,18 @@ private int FindAccount(int number, int agency)
     // 2. Construa a funcionalidade de fazer Login
     public void Login(int number, int agency, int pass)
     {
-        throw new NotImplementedException();
+        if (Logged) throw new AccessViolationException("Usuário já está logado");
+
+    int foundIndex = FindAccount(number, agency);
+
+    if (foundIndex == -1)
+        throw new ArgumentException("Agência + Conta não encontrada");
+
+    if (Bank[foundIndex, 2] != pass)
+        throw new ArgumentException("Senha incorreta");
+
+    loggedUser = foundIndex;
+    Logged = true;
     }
 
     // 3. Construa a funcionalidade de fazer Logout
@@ -76,7 +87,13 @@ private int FindAccount(int number, int agency)
     // 6. Construa a funcionalidade de sacar dinheiro
     public void Withdraw(int value)
     {
-        throw new NotImplementedException();
+        if (!Logged)
+    throw new AccessViolationException("Usuário não está logado");
+
+if (Bank[loggedUser, 3] < value)
+    throw new InvalidOperationException("Saldo insuficiente");
+
+Bank[loggedUser, 3] -= value;
     }
 
     // 7. Construa a funcionalidade de transferir dinheiro entre contas
